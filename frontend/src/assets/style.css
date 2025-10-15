@@ -1,0 +1,304 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent1: #5b6cf0;
+  --accent2: #7a58f4;
+  --glass: rgba(255, 255, 255, 0.7);
+  --radius: 12px;
+}
+
+/* General Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  background: var(--bg);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-wrap {
+  flex: 1;
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ============================= */
+/* Navbar */
+/* ============================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: rgba(255, 255, 255, 0.8); /* light background */
+  backdrop-filter: blur(12px); /* frosted glass look */
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(230, 233, 242, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.navbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: white;
+  font-weight: 700;
+}
+
+.search-wrap {
+  flex: 1;
+  margin: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-wrap input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6e9f2;
+  background: white;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease;
+}
+
+/* ============================= */
+/* Buttons */
+/* ============================= */
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(90, 94, 230, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Navbar Buttons */
+.btn-nav {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #0f172a;
+  background: white;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s ease;
+}
+
+.btn-nav:hover {
+  background: rgba(240, 241, 255, 0.9);
+  border-color: rgba(90, 94, 230, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  border: none;
+  box-shadow: 0 6px 18px rgba(90, 94, 230, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(90, 86, 230, 0.12);
+}
+
+/* ============================= */
+/* Footer */
+/* ============================= */
+
+.footer {
+  padding: 20px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid #eef2ff;
+  background: transparent;
+}
+
+/* ============================= */
+/* Landing Hero */
+/* ============================= */
+
+.hero {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  padding: 48px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: white;
+  box-shadow: 0 12px 40px rgba(90, 86, 230, 0.12);
+  margin-bottom: 24px;
+}
+
+.hero .left {
+  flex: 1;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.02;
+}
+
+.hero p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ============================= */
+/* Cards Grid */
+/* ============================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(12, 15, 30, 0.05);
+  transition: transform 0.22s cubic-bezier(.2, .9, .3, 1), box-shadow 0.22s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(12, 15, 30, 0.09);
+}
+
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fafbff, #f3f5ff);
+  padding: 12px;
+}
+
+.card h4 {
+  margin: 10px 0 6px 0;
+  font-size: 16px;
+}
+
+.card .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ============================= */
+/* Modal */
+/* ============================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 20, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  min-width: 320px;
+  max-width: 720px;
+  box-shadow: 0 20px 50px rgba(11, 13, 25, 0.12);
+}
+
+/* ============================= */
+/* Forms */
+/* ============================= */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #eaecf8;
+  background: white;
+  font-size: 14px;
+}
+
+/* ============================= */
+/* Responsive */
+/* ============================= */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px;
+  }
+
+  .search-wrap {
+    display: none;
+  }
+
+  .page-wrap {
+    padding: 18px;
+  }
+}
